@@ -1,5 +1,5 @@
 ---
-estado: en-curso
+estado: hecha
 dueño: yonatan
 fecha: 2026-12-21
 tema: la landing y la carta se vuelven interactivas sobre la identidad v2 (reloj de sol en la portada, semana desplegable, «Arma tu bowl» con fotos, sillas de celebraciones y regla del día)
@@ -31,7 +31,6 @@ sumar la imagen y su nombre a `CON_FOTO`.
 
 ## Falta
 
-- El visto de Yonatan y el push a `main` (publica solo).
 - Probarlo en un teléfono real y en una mesa con la cuenta abierta.
 
 ## Bitácora
@@ -39,3 +38,7 @@ sumar la imagen y su nombre a `CON_FOTO`.
 - 2026-12-21: suite completa, 134 archivos: 2926 pasan, 45 se saltan (casi todas porque Docker no estaba encendido) y 1 falla,
   `pos-ola-b2-navegador` («Descartar» pide confirmar), con el equipo cargado. Repetida 3 veces pasa 9 de 9 aquí y en la base; en `pos.html`
   solo cambió el sello. Vista a 1440 y 375 px sin scroll lateral. Sin publicar.
+- 2026-12-22: Yonatan pidió «merge a main y despliega». `8e0e911` subió a `main` y el sitio sirve 2026.12.21-b3f6a5e: 32 archivos idénticos
+  a los del commit, reloj, bowl y carta vistos al aire, sin errores en consola. Al revisarlo apareció un defecto: entre 1024 y unos 1200 px el sol de
+  las 5 se cortaba contra el borde derecho. Arreglado en `interactivo.css` (el reloj solo se sale de su caja desde 1280 px), medido a 375,
+  1024, 1130, 1279 y 1280 px; 269 pruebas afectadas en verde.

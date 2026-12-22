@@ -47,7 +47,11 @@ header .rotulo { view-transition-name: rotulo; }
   .hero > .hero-caja { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem; align-items: center; padding-block: 2rem; min-height: min(calc(100svh - 7.5rem), 46rem); }
   .hero.con-reloj .lema { font-size: 1.6rem; min-height: 1.2em; }
   .hero-botones { flex-wrap: nowrap; gap: .5rem; }
-  .reloj { width: min(100% + 3rem, 100svh - 9rem, 40rem); margin: 0 -3rem 0 auto; }
+  .reloj { width: min(100%, 100svh - 9rem, 40rem); margin: 0 0 0 auto; }
+}
+/* Solo aquí hay margen a la derecha para que se salga de la caja; antes, el sol de las 5 se cortaba. */
+@media (min-width: 1280px) {
+  .reloj { width: min(100% + 3rem, 100svh - 9rem, 40rem); margin-right: -3rem; }
 }
 
 /* ── La semana desplegable ── */
