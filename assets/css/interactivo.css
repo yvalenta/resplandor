@@ -1,0 +1,127 @@
+/* interactivo.css: el reloj de sol del hero, la semana desplegable, «Arma tu bowl», las sillas de
+   #celebraciones y la regla del día en carta.html. Solo usa los tokens de base.css.
+   El comportamiento está en assets/js/interactivo.js; sin él, la página queda como estaba. */
+:root { --suave: cubic-bezier(.2, .8, .2, 1); }
+
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+header .rotulo { view-transition-name: rotulo; }
+
+/* ── Reloj de sol ── */
+.hero { --cielo: var(--color-maiz); --luz: 0%; }
+.hero::before { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(circle at var(--luz-x, 50%) var(--luz-y, 26rem), color-mix(in oklab, var(--cielo) var(--luz), transparent), transparent min(46rem, 90vw)); }
+.reloj { position: relative; aspect-ratio: 1; width: min(100% + 1rem, 30rem); margin: .5rem auto 0; flex: none; user-select: none; -webkit-user-select: none; }
+.reloj-escena { position: absolute; inset: 20.6%; width: 58.8%; height: 58.8%; border-radius: 50%; object-fit: cover; opacity: 0; transform: scale(.88) rotate(-14deg); transition: opacity .5s, transform .8s var(--suave); }
+.reloj-escena.es { opacity: 1; transform: none; }
+.reloj svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.reloj .r-a, .regla .r-a { fill: var(--color-maiz); }
+.reloj .r-b, .regla .r-b { fill: var(--color-letrero); }
+.reloj .r-c, .regla .r-c { fill: var(--color-ceniza); opacity: .42; }
+.reloj .g-0 { fill: var(--color-turquesa); } .reloj .g-1 { fill: var(--color-naranja); } .reloj .g-2 { fill: var(--color-maiz); }
+.reloj text { font: 700 34px var(--font-display); fill: var(--color-arroz); text-anchor: middle; dominant-baseline: central; transition: opacity .2s; }
+.reloj .pista { fill: none; stroke: transparent; stroke-width: 160; cursor: pointer; }
+.reloj .halo { fill: var(--color-maiz); opacity: .2; }
+.reloj .sol { fill: var(--color-maiz); stroke: var(--color-arroz); stroke-width: 5; }
+.reloj .agarre { fill: transparent; cursor: grab; touch-action: none; outline: none; }
+.reloj .agarre:active { cursor: grabbing; }
+.reloj .agarre:focus-visible { stroke: var(--color-arroz); stroke-width: 5; }
+.reloj-hora { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; min-height: 2.75rem; margin-top: .75rem; color: var(--color-maiz); font-weight: 600; font-variant-numeric: tabular-nums; }
+.reloj-hora button { min-height: 2.75rem; text-decoration: underline; text-underline-offset: 4px; color: var(--color-arroz); cursor: pointer; }
+.reloj-hora button[hidden] { display: none; }
+.hero.con-reloj .lema { min-height: 2.4em; margin-top: 0; }
+.reloj-lista li { display: flex; justify-content: space-between; gap: 1rem; padding: .6rem 0; border-bottom: 1px solid color-mix(in srgb, var(--color-arroz) 20%, transparent); font-size: 1rem; }
+.reloj-lista { gap: 0 !important; min-height: 8.4rem; }
+.reloj-lista b { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 1023px) {
+  .hero-texto, .hero-texto > h1 { display: contents; }
+  .hero-texto .rotulo { order: 1; margin-top: 1.75rem; }
+  .hero-texto .rotulo-sub { order: 2; }
+  .hero-texto .reloj-hora { order: 3; }
+  .hero-texto .lema { order: 4; }
+  .reloj { order: 5; }
+  .hero-texto > ul { order: 6; }
+  .hero-texto > .hero-botones { order: 7; }
+  .hero-texto > p { order: 8; margin-bottom: 2.5rem; }
+}
+@media (min-width: 1024px) {
+  .hero > .hero-caja { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem; align-items: center; padding-block: 2rem; min-height: min(calc(100svh - 7.5rem), 46rem); }
+  .hero.con-reloj .lema { font-size: 1.6rem; min-height: 1.2em; }
+  .hero-botones { flex-wrap: nowrap; gap: .5rem; }
+  .reloj { width: min(100% + 3rem, 100svh - 9rem, 40rem); margin: 0 -3rem 0 auto; }
+}
+
+/* ── La semana desplegable ── */
+.semana { display: flex; height: 36rem; margin-top: 2rem; border-radius: .75rem; overflow: hidden; }
+.dia { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; background: var(--f); color: var(--t); --foco: var(--t); transition: flex-grow .65s var(--suave); }
+.dia.abierto { flex-grow: 13; }
+.dia > button { position: absolute; inset: 0; z-index: 2; width: 100%; cursor: pointer; display: flex; justify-content: space-between; align-items: center; writing-mode: vertical-rl; padding: 1.4rem 0; font: 700 1.5rem/1 var(--font-display); color: inherit; transition: opacity .25s .25s; }
+.dia > button:focus-visible { outline-offset: -6px; }
+.dia > button small { writing-mode: horizontal-tb; font: 600 .75rem/1.2 var(--font-sans); letter-spacing: -.02em; text-align: center; }
+.dia.abierto > button { opacity: 0; pointer-events: none; transition-delay: 0s; }
+.dia-panel { position: absolute; inset: 0 auto 0 0; width: var(--ancho, 47rem); display: grid; grid-template-columns: auto minmax(0, 1fr); opacity: 0; visibility: hidden; transition: opacity .25s, visibility 0s .25s; }
+.dia.abierto .dia-panel { opacity: 1; visibility: visible; transition: opacity .4s .3s, visibility 0s; }
+.dia-panel picture { display: block; height: 100%; aspect-ratio: 4/5; }
+.dia-panel img { width: 100%; height: 100%; object-fit: cover; }
+.dia-dice { display: flex; flex-direction: column; align-items: flex-start; padding: 1.6rem; }
+.dia-dice .valor { margin-top: auto; font: 700 clamp(1.9rem, 3.2vw, 2.6rem)/1.05 var(--font-display); }
+.dia-dice h3 { font: 600 1.25rem/1.25 var(--font-sans); margin: .5rem 0 .4rem; }
+@media (max-width: 1023px) {
+  .semana { flex-direction: column; height: auto; }
+  .dia { flex: none; display: grid; grid-template-rows: 3.6rem 0fr; transition: grid-template-rows .55s var(--suave); }
+  .dia.abierto { grid-template-rows: 3.6rem 1fr; }
+  .dia > button, .dia.abierto > button { position: static; writing-mode: horizontal-tb; padding: 0 1.1rem; opacity: 1; pointer-events: auto; font-size: 1.3rem; }
+  .dia-panel { position: static; width: 100%; grid-template-columns: minmax(0, 1fr); min-height: 0; overflow: hidden; }
+  .dia-panel picture { height: auto; }
+  .dia-dice { padding: 1rem 1.1rem 1.4rem; }
+}
+
+/* ── Arma tu bowl ── */
+.bowl-caja { display: grid; gap: 2rem; }
+.bowl-plato { position: relative; aspect-ratio: 1; width: min(100%, 34rem); margin-inline: auto; filter: drop-shadow(0 26px 24px color-mix(in srgb, var(--color-telon) 38%, transparent)); }
+.bowl-plato > img { width: 100%; height: 100%; }
+/* La cazuela mide 19,2 cm y cada cuarto 9,6; el centro del bowl cae a 1,8 cm del borde interior de cada cuarto. */
+.bowl-cuarto { position: absolute; width: 50%; height: 50%; filter: drop-shadow(0 3px 4px rgb(0 0 0 / .5)); }
+.bowl-cuarto:nth-of-type(1) { left: 9.375%; top: 9.375%; }
+.bowl-cuarto:nth-of-type(2) { left: 40.625%; top: 9.375%; }
+.bowl-cuarto:nth-of-type(3) { left: 40.625%; top: 40.625%; }
+.bowl-cuarto:nth-of-type(4) { left: 9.375%; top: 40.625%; }
+.bowl-cuarto img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bowl-cuarto .cae { animation: cae .5s var(--suave); }
+@keyframes cae { from { transform: translateY(-9%) scale(1.14); opacity: 0; } }
+.bowl-grupo { margin-top: 1.1rem; min-width: 0; }
+.bowl-grupo legend { font-weight: 600; margin-bottom: .5rem; }
+.fichas { display: flex; flex-wrap: wrap; gap: .5rem; }
+.ficha { position: relative; }
+.ficha input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.ficha span { display: flex; align-items: center; min-height: 2.75rem; padding: .35rem 1rem; border-radius: .5rem; border: 1.5px solid var(--color-linea); background: var(--color-papel); font-size: .95rem; font-weight: 500; transition: background .2s, color .2s, border-color .2s; }
+.ficha input:hover + span { border-color: var(--color-telon); }
+.ficha input:checked + span { background: var(--color-telon); border-color: var(--color-telon); color: var(--color-arroz); }
+.ficha input:focus-visible + span { outline: 2px solid var(--color-barro); outline-offset: 2px; }
+.bowl-cierre { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin-top: 1.6rem; }
+.bowl-cierre strong { font: 700 2.1rem/1 var(--font-display); }
+@media (min-width: 1024px) { .bowl-caja { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3.5rem; align-items: center; } }
+
+/* ── Las sillas del salón ── */
+.sillas-caja { margin-top: 1.75rem; display: grid; gap: 1rem 2.5rem; align-items: center; }
+.sillas { display: grid; grid-template-columns: repeat(10, 1fr); gap: .7rem .35rem; }
+.sillas svg { width: 100%; max-height: 3.6rem; fill: none; stroke: var(--color-telon); stroke-width: 2.5; opacity: .4; transition: opacity .25s, transform .35s var(--suave); }
+.sillas svg.va { opacity: 1; fill: var(--color-telon); transform: translateY(-3px); }
+.sillas-n { font: 700 3.6rem/1 var(--font-display); color: var(--color-telon); }
+.sillas-n small { font-size: 1.1rem; margin-left: .5rem; }
+.sillas-caja input { width: 100%; height: 2.75rem; accent-color: var(--color-telon); cursor: pointer; }
+@media (min-width: 1024px) { .sillas-caja { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); } .sillas { grid-template-columns: repeat(15, 1fr); } }
+
+/* ── El mural se abre al llegar ── */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    #la-casa figure img { animation: abre linear both; animation-timeline: view(); animation-range: entry 10% cover 42%; }
+    @keyframes abre { from { clip-path: circle(24% at 50% 42%); } to { clip-path: circle(100% at 50% 42%); } }
+  }
+}
+
+/* ── Carta: el mismo reloj, estirado en una regla ── */
+.regla { max-width: 32rem; margin: 1rem auto -1.5rem; }
+.regla p { font-weight: 500; }
+.regla svg { display: block; width: 100%; height: 3.4rem; margin-top: .6rem; overflow: visible; }
+.regla .sol { fill: var(--color-maiz); stroke: var(--color-arroz); stroke-width: 2; }
+@media (min-width: 1024px) { .regla { max-width: 44rem; } }

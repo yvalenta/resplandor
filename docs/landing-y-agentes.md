@@ -218,7 +218,7 @@ a paso completo, las convenciones de nombres/variantes/pesos y cómo se filtra u
 publicarlo).
 
 Qué foto va en cada sección de `index.html` (v2) — el hero es `plato-sopa-jugo-estudio` (un
-almuerzo de estudio sobre la tela negra, con la franja del mural detrás); `#hoy` suma, desde
+almuerzo de estudio sobre la tela negra, con la franja del mural detrás), redondo, en el centro del reloj de sol; `#hoy` suma, desde
 768 px, el recorte `mesa-sopa-plato-mural-fondo-3x4` (el almuerzo servido frente al mural);
 `#la-casa` lleva las dos paredes del salón (`mural-mujer-indigena-salon` y
 `salon-pared-terracota-letrero`); `#como-llegar` lleva `fachada-dia-flores-balcon` a todo el

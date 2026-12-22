@@ -44,7 +44,9 @@ const PAGINAS = ['index.html', 'carta.html', 'menu.html'];
 // apple-touch-icon.png y favicon.ico son <link>, no <img>/<source>/<video>, así que ni
 // siquiera hace falta escanearlos acá — quedan en la lista por si algún día alguna página
 // los sirve como <img> (p. ej. una vista de depuración).
-const LISTA_BLANCA = new Set(['img/logo-r.webp', 'img/favicon-32.png', 'img/og-resplandor.jpg', 'favicon.ico', 'apple-touch-icon.png']);
+// La cazuela de «Arma tu bowl» y sus ingredientes son ilustraciones, no fotos del local: viven en
+// assets/img/bowl/ y las vigila interactivo.test.mjs.
+const LISTA_BLANCA = new Set(['img/logo-r.webp', 'img/favicon-32.png', 'img/og-resplandor.jpg', 'favicon.ico', 'apple-touch-icon.png', 'assets/img/bowl/cazuela.webp']);
 
 // El único <img> que puede llevar alt="" sin aria-hidden: el monograma (un logo junto al
 // nombre de marca en texto — alt="" solo es válido ahí porque el nombre ya está en el

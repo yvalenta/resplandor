@@ -469,23 +469,12 @@ Solo va sobre `telon`: `letrero` 6,19. Aparece en cuatro lugares:
   - «Abrir WhatsApp» con `.btn-letrero w-full`.
 
 ### 7.1 `#inicio`: el letrero abre (`section.sobre-telon.bg-telon.text-arroz.relative.overflow-hidden.hero`; reemplaza `landing.html:277-326`)
-- **Estructura:** `div.franja` y, detrás, la foto y el texto. Desde 1024 px la foto es absoluta y cubre todo el alto de la sección, franja incluida; por eso `.hero > .franja` lleva `position: relative; z-index: 10` (`landing.css`) y el ritmo se ve entero de borde a borde (hallazgo de la ronda 0, `identidad.test.mjs`). El bloque de texto lleva `relative z-10` por lo mismo, y la foto `max-w-none` para llegar a sangre hasta 1023 px (el `max-width: 100%` del preflight la recortaba).
-- **Recurso:** `plato-sopa-jugo-estudio` (1600×1588; variantes 480/960/1600 de 20/49/96 KB). Es la **única** `<img>` con `fetchpriority="high"` y sin `loading`.
-  ```html
-  <img class="hero-foto" src="img/referencias/platos/plato-sopa-jugo-estudio-960.webp" width="1600" height="1588"
-    srcset="img/referencias/platos/plato-sopa-jugo-estudio-480.webp 480w,
-            img/referencias/platos/plato-sopa-jugo-estudio-960.webp 960w,
-            img/referencias/platos/plato-sopa-jugo-estudio-1600.webp 1600w"
-    sizes="(min-width: 1024px) 55vw, 100vw" fetchpriority="high" alt="…alt de recursos.json…">
-  ```
-- **Hasta 1023 px:** la foto va a sangre, con `aspect-[4/3] w-full object-cover object-[50%_10%]`, en ese orden desde arriba.
-  - A 375 px se ve del 2 % al 78 % de la altura: la franja del mural, el plato, la sopa y el jugo.
-  - Máscara: `mask-image: linear-gradient(#000 70%, transparent)`.
-  - El bloque de texto sube `-mt-4`, así que el rótulo cae sobre la tela negra fundida. No lo subas a `-mt-8`: la foto queda al 35–40 % de opacidad detrás del borde superior de las mayúsculas y el coral baja a ≈ 2:1 (H11). `identidad.test.mjs` fija el tope en `-mt-4`, la máscara en 70 % y la proporción 4/3 de la foto.
-- **Desde 1024 px:** `lg:absolute lg:inset-y-0 lg:right-0 lg:w-[55vw] lg:h-full lg:aspect-auto lg:object-[50%_32%]`.
-  - Máscara: `mask-image: linear-gradient(to right, transparent, #000 28%)`.
-  - El texto va en el contenedor con `relative z-10 lg:max-w-[34rem] lg:py-[clamp(4rem,7vw,6.5rem)]`.
-  - A 1440 px el rótulo (72 px, 531 px de ancho) termina en x ≈ 699, dentro del primer 23 % del fundido (la foto arranca en x = 648): queda sobre negro. Lo comprueba axe (§13-C10).
+> **Cambio de 2026-12 (pedido de Yonatan): el reloj de sol.** Reemplaza la foto fundida con el telón. Los estilos viven en `interactivo.css` y el comportamiento en `assets/js/interactivo.js`, sin librerías.
+- **Estructura:** `div.franja`, el bloque de texto (`.hero-texto`) y `.reloj`, que contiene la foto redonda. La foto nunca va detrás del rótulo (H11; lo vigila `identidad.test.mjs`).
+- **Recurso:** `plato-sopa-jugo-estudio`, la **única** `<img>` con `fetchpriority="high"` y sin `loading`. Es lo que queda si no hay JavaScript o si la carta en vivo no responde.
+- **Con JavaScript y la carta en vivo:** rayos, horas de 7 a 5 y un sol que se arrastra (o se mueve con las flechas del teclado). La foto, el lema, la luz del fondo y tres platos con su precio cambian con la hora. Los precios salen de `carta_publica`, nunca del HTML.
+- **Hasta 1023 px:** rótulo, hora, lema, reloj, platos y botones, en ese orden. **Desde 1024 px:** dos columnas, texto a la izquierda y reloj a la derecha.
+- **Con el mismo archivo:** la semana de `#promociones` en franjas que se abren (si falta un día en la carta, se queda el carrusel de §7.1b), `#arma-tu-bowl` (las opciones salen de la descripción del plato; las imágenes de `assets/img/bowl/` son ilustraciones y la página lo dice), las sillas de `#celebraciones` y la regla del día en la cabecera de `carta.html`.
 - **Texto:**
   ```html
   <h1 class="hero-entra">
@@ -505,8 +494,6 @@ Solo va sobre `telon`: `letrero` 6,19. Aparece en cuatro lugares:
   - `.btn-letrero` «Reservar mesa» → `$store.solicitud.abrir('reserva')`.
   - `.btn-linea-clara` «Cotizar una celebración» → `#celebraciones`.
   - `.btn-ghost text-arroz` «Ver la carta» → `#carta`.
-- **Cálculo a 375×812** (medido en Chromium): franja superior 32 + nav 64 + franja 12 + foto 281 = 389. El rótulo va de ≈ 374 a 440 y el lema termina en ≈ 506, así que **el H1 queda completo en y ≈ 506**. La barra fija empieza en ≈ 735. A 360×640 la barra empieza en ≈ 563 y el H1 termina en ≈ 495: corrige el hallazgo de la v1 en teléfonos bajos.
-- **Cálculo a 1440×900:** el H1, los tres puntos y «Reservar mesa» terminan en y ≈ 740.
 
 ### 7.1b `#promociones`: los afiches de la semana (`section.bg-arroz.seccion`; 2026-10-01, pedido de Yonatan)
 Entre el hero y `#hoy`. Banda `arroz` (clara): los afiches son negros con marco dorado (el resumen, el lunes y el martes; de miércoles a domingo son los vigentes de color de Yonatan) y se leen como tarjetas sobre papel; entre el hero (`telon`) y `#hoy` (`pared`) alterna claro-oscuro sin juntar dos bandas del mismo color.
@@ -742,8 +729,9 @@ Carta y menú **no** usan `pared`, `selva`, `.friso` ni `.rombo`.
 - **`base.css`:** el `@theme static` de §3, la base (`html{color-scheme:light}`, `body` con `arroz`/`telon`/`var(--font-sans)`), el `border-color` por defecto `linea`, el placeholder `apoyo` y el bloque único de movimiento reducido.
 - **`componentes.css`:** `.btn`, `.btn-letrero`/`.btn-primary`, `.btn-telon`, `.btn-linea` y sus tres alias, `.btn-linea-clara`, `.btn-ghost`, `.btn-icon`/`.icon-btn` (claro, y oscuro bajo `.sobre-telon`), `.card`, `.card-soft`, `.badge` (.75rem) y sus variantes `-maiz`, `-barro`, `-turquesa` y `-neutral` (arroz/linea/apoyo), `.monograma`, `.eyebrow`, `.franja`, `.rotulo`, `.rotulo-sub`, `.rombo`, las variables de contexto de §3.2, `:focus-visible`, `.seccion`, `.enlace-pie`, `.tabular` y `.no-scrollbar`.
   - Radios: `.btn` `.5rem` (de letrero, no de píldora) y `.card` `.75rem`. `.tab` y `.badge` siguen en píldora.
-- **`landing.css`:** `.pared` (re-tokenizada), `.hero` (foto y máscaras de §7.1), `.lema`, `.friso`, `.titulo-seccion` (Cinzel), `.campo`, `.pestana`, `.dia-mini`/`.es-hoy` (borde `barro`), `.cargando-bloque` (`linea`) y `#solicitud`. **Salen** `.vigas`, `.aplique` y `.aplique-oro`.
+- **`landing.css`:** `.pared` (re-tokenizada), `.lema`, `.friso`, `.titulo-seccion` (Cinzel), `.campo`, `.pestana`, `.dia-mini`/`.es-hoy` (borde `barro`), `.cargando-bloque` (`linea`) y `#solicitud`. **Salen** `.vigas`, `.aplique` y `.aplique-oro`.
 - **`carta-menu.css`:** §10.
+- **`interactivo.css`:** el reloj de sol del hero, la semana desplegable, «Arma tu bowl», las sillas y la regla del día (§7.1).
 
 ---
 

@@ -279,24 +279,8 @@ body {
   }
 }
 
-/* ── Hero (§7.1): la foto de estudio detrás del rótulo, fundida con el telón con una máscara
-   vertical (móvil, a sangre) u horizontal (desde 1024px, foto a la derecha, texto a la
-   izquierda sobre el negro). Es el otro lugar permitido para linear-gradient (siempre dentro
-   de mask-image). Solo la usa index.html, en #inicio. ── */
-.hero-foto {
-  -webkit-mask-image: linear-gradient(black 70%, transparent);
-  mask-image: linear-gradient(black 70%, transparent);
-}
-@media (min-width: 1024px) {
-  .hero-foto {
-    -webkit-mask-image: linear-gradient(to right, transparent, black 28%);
-    mask-image: linear-gradient(to right, transparent, black 28%);
-  }
-}
-
-/* La franja del hero va entera, encima de la foto: desde 1024px la foto es absoluta y cubre
-   todo el alto de #inicio (franja incluida), y le cortaba el ritmo desde el 45 % del ancho
-   (hallazgo v2 de la ronda 0, parte «c»). Es decorativa (aria-hidden) y no recibe clics. */
+/* La franja del hero va entera, encima de la luz del día (.hero::before de interactivo.css). Es decorativa
+   (aria-hidden) y no recibe clics. */
 .hero > .franja {
   position: relative;
   z-index: 10;

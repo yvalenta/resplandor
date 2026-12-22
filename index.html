@@ -19,7 +19,7 @@
     })();
   </script>
   <meta name="theme-color" content="#0A1112" />
-  <meta name="resplandor-version" content="2026.11.10-9a6fe34">
+  <meta name="resplandor-version" content="2026.12.21-b3f6a5e">
   <title>Resplandor Restaurante — La Estrella, Antioquia</title>
 
   <meta name="description"
@@ -81,6 +81,8 @@
   <script defer src="assets/js/agentes.js"></script>
   <!-- Carrusel de #promociones (2026-10-01): JS propio, sin Alpine; sin él la tira se desliza igual. -->
   <script defer src="assets/js/promos.js"></script>
+  <!-- Reloj de sol, semana desplegable, «Arma tu bowl» y las sillas: JS propio, sin librerías. -->
+  <script defer src="assets/js/interactivo.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.17.4/dist/cdn.min.js"></script>
 
   <!-- datos-estructurados:inicio -->
@@ -420,6 +422,7 @@
     <div class="hidden lg:flex items-center gap-5 text-sm font-medium text-ceniza ml-4">
       <a href="#promociones" class="hover:text-arroz inline-flex items-center justify-center min-h-11 min-w-11">Promociones</a>
       <template x-if="RESPLANDOR.funciones.menuDeHoy"><a href="#hoy" class="hover:text-arroz inline-flex items-center justify-center min-h-11 min-w-11">Menú de hoy</a></template>
+      <a href="#arma-tu-bowl" data-enlace-bowl hidden class="hover:text-arroz inline-flex items-center justify-center min-h-11 min-w-11">Arma tu bowl</a>
       <a href="#carta" class="hover:text-arroz inline-flex items-center justify-center min-h-11 min-w-11">Carta</a>
       <template x-if="RESPLANDOR.funciones.almuerzoProgramado"><a href="#almuerzo-programado" class="hover:text-arroz inline-flex items-center justify-center min-h-11 min-w-11">Almuerzo programado</a></template>
       <a href="#celebraciones" class="hover:text-arroz inline-flex items-center justify-center min-h-11 min-w-11">Celebraciones</a>
@@ -448,6 +451,7 @@
     <div class="flex flex-col gap-1 text-sm font-medium text-ceniza">
       <a href="#promociones" class="py-3 border-b border-arroz/10 hover:text-arroz" @click="menuAbierto = false">Promociones</a>
       <template x-if="RESPLANDOR.funciones.menuDeHoy"><a href="#hoy" class="py-3 border-b border-arroz/10 hover:text-arroz" @click="menuAbierto = false">Menú de hoy</a></template>
+      <a href="#arma-tu-bowl" data-enlace-bowl hidden class="py-3 border-b border-arroz/10 hover:text-arroz" @click="menuAbierto = false">Arma tu bowl</a>
       <a href="#carta" class="py-3 border-b border-arroz/10 hover:text-arroz" @click="menuAbierto = false">Carta</a>
       <template x-if="RESPLANDOR.funciones.almuerzoProgramado"><a href="#almuerzo-programado" class="py-3 border-b border-arroz/10 hover:text-arroz"
         @click="menuAbierto = false">Almuerzo programado</a></template>
@@ -465,9 +469,9 @@
   <section id="inicio" class="hero sobre-telon bg-telon text-arroz relative overflow-hidden" x-data="{}">
     <div class="franja" aria-hidden="true"></div>
 
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col lg:block lg:py-[clamp(4rem,7vw,6.5rem)]">
+    <div class="hero-caja relative max-w-6xl mx-auto px-4 sm:px-6 flex flex-col">
 
-      <div class="relative z-10 order-2 lg:order-none -mt-4 lg:mt-0 pb-10 lg:pb-0 lg:max-w-[34rem]">
+      <div class="hero-texto relative z-10">
         <h1 class="hero-entra">
           <span class="rotulo">Resplandor</span>
           <span class="rotulo-sub">Restaurante</span>
@@ -489,7 +493,7 @@
             la gente vota.</li></template>
         </ul>
 
-        <div class="hero-entra demora-3 mt-7 flex flex-col sm:flex-row sm:flex-wrap gap-3">
+        <div class="hero-botones hero-entra demora-3 mt-7 flex flex-col sm:flex-row sm:flex-wrap gap-3">
           <button type="button" class="btn btn-letrero w-full sm:w-auto" @click="$store.solicitud.abrir('reserva')">
             <svg class="icono" aria-hidden="true"><use href="#i-calendar-days" /></svg>Reservar mesa
           </button>
@@ -502,21 +506,17 @@
         </div>
       </div>
 
-      <!-- Foto de estudio, fundida con el telón (docs/identidad-visual.md v2 §7.1). Hasta
-           1023px va a sangre y ARRIBA del texto (order-1); desde 1024px se vuelve absoluta,
-           a la derecha, a todo el alto de la sección. Única foto con fetchpriority="high"
-           y sin loading. -->
-      <img class="hero-foto order-1 lg:order-none -mx-4 sm:-mx-6 lg:mx-0
-                  w-[calc(100%+2rem)] sm:w-[calc(100%+3rem)] lg:w-[55vw] max-w-none
-                  aspect-[4/3] lg:aspect-auto lg:h-full
-                  lg:absolute lg:inset-y-0 lg:right-0
-                  object-cover object-[50%_10%] lg:object-[50%_32%]"
-        src="img/referencias/platos/plato-sopa-jugo-estudio-960.webp" width="1600" height="1588"
-        srcset="img/referencias/platos/plato-sopa-jugo-estudio-480.webp 480w,
-                img/referencias/platos/plato-sopa-jugo-estudio-960.webp 960w,
-                img/referencias/platos/plato-sopa-jugo-estudio-1600.webp 1600w"
-        sizes="(min-width: 1024px) 55vw, 100vw" fetchpriority="high"
-        alt="Almuerzo de estudio: plato con trozos gratinados en salsa verde, arroz blanco, desmechado en salsa blanca con maíz y ensalada picada, junto a una sopa crema con un espiral de crema y un jugo, sobre fondo negro con el mural detrás." />
+      <!-- El reloj de sol (assets/js/interactivo.js le pone los rayos, las horas y las demás fotos). Sin JS
+           queda esta foto redonda. Única con fetchpriority="high" y sin loading. -->
+      <div class="reloj" data-reloj>
+        <img class="reloj-escena es" data-e="almuerzo"
+          src="img/referencias/platos/plato-sopa-jugo-estudio-960.webp" width="1600" height="1588"
+          srcset="img/referencias/platos/plato-sopa-jugo-estudio-480.webp 480w,
+                  img/referencias/platos/plato-sopa-jugo-estudio-960.webp 960w,
+                  img/referencias/platos/plato-sopa-jugo-estudio-1600.webp 1600w"
+          sizes="(min-width: 1024px) 380px, 60vw" fetchpriority="high"
+          alt="Almuerzo de estudio: plato con trozos gratinados en salsa verde, arroz blanco, desmechado en salsa blanca con maíz y ensalada picada, junto a una sopa crema con un espiral de crema y un jugo, sobre fondo negro con el mural detrás." />
+      </div>
     </div>
   </section>
 
@@ -859,6 +859,25 @@
     </div>
   </section>
 
+  <!-- ══════════ ARMA TU BOWL ══════════ Aparece cuando la carta en vivo trae el plato (interactivo.js). -->
+  <section id="arma-tu-bowl" class="bg-arroz seccion" aria-labelledby="bowl-titulo" hidden>
+    <div class="bowl-caja max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="bowl-plato" role="img" aria-label="Tu bowl">
+        <img src="assets/img/bowl/cazuela.webp" width="1160" height="1160" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+        <div class="bowl-cuarto"></div><div class="bowl-cuarto"></div><div class="bowl-cuarto"></div><div class="bowl-cuarto"></div>
+      </div>
+      <div>
+        <h2 id="bowl-titulo" class="titulo-seccion">Arma tu bowl</h2>
+        <p class="text-apoyo mt-3">Elige uno de cada grupo. Las imágenes son una ilustración de tu elección.</p>
+        <div data-grupos></div>
+        <div class="bowl-cierre">
+          <strong data-precio></strong><span class="text-apoyo" data-nota></span>
+          <a class="btn btn-letrero" data-pedir target="_blank" rel="noopener">Pedirlo por WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ══════════ CARTA ══════════ -->
   <section id="carta" class="bg-papel seccion" x-data="cartaVivo()" x-init="init()">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:grid lg:grid-cols-[minmax(0,42rem)_1fr] lg:gap-12" data-aparecer>
@@ -1013,6 +1032,7 @@
         Cumpleaños, quinces, aniversarios, reuniones de trabajo: aquí, de 10 a 30 personas, con decoración de
         globos y un menú acordado. Todo evento es en el local; se cotiza por WhatsApp.
       </p>
+      <div class="sillas-caja" data-sillas hidden></div>
 
       <div class="mt-8 lg:grid lg:grid-cols-12 lg:gap-10">
         <figure class="lg:col-span-5 lg:self-start">
@@ -1345,7 +1365,7 @@
       <!-- La firma de la casa y la versión del sitio (scripts/version.mjs escribe el número; una línea por sello). -->
       <p class="flex flex-wrap items-center justify-center gap-x-3 gap-y-0">
         <a class="firma" href="https://ynt.codes" target="_blank" rel="noopener"><span>Ynt-labs</span></a>
-        <span class="pie-version">versión <span data-version>2026.11.10-9a6fe34</span></span>
+        <span class="pie-version">versión <span data-version>2026.12.21-b3f6a5e</span></span>
       </p>
       <!-- Solo para el personal: el POS vive en /pos.html y la raíz ya no lo es. Este enlace sale de
            su escondite únicamente en un equipo con sesión del POS (la clave sb-…-auth-token que

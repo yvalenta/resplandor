@@ -18,3 +18,4 @@
 @import "./componentes.css"; /* componentes compartidos */
 @import "./landing.css";     /* solo la landing (dueño: parte landing) */
 @import "./carta-menu.css";  /* solo carta y menú (dueño: parte carta-menú) */
+@import "./interactivo.css"; /* lo que mueve assets/js/interactivo.js: reloj de sol, semana, bowl, sillas y regla del día */

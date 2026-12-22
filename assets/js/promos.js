@@ -234,7 +234,7 @@
     };
     if ('IntersectionObserver' in window) {
       new IntersectionObserver((entradas) => {
-        enPantalla = entradas[entradas.length - 1].isIntersecting;
+        enPantalla = entradas[entradas.length - 1].isIntersecting && !zona.hidden; // interactivo.js la esconde al armar la semana
         if (enPantalla) alVerse();
         programar();
       }, { threshold: 0.25 }).observe(raiz);
