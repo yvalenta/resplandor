@@ -67,11 +67,11 @@ test('estática: el sobre crea los cuatro bowls con los ids que usa el POS, a 15
   assert.match(sql, /^commit;$/m);
 });
 
-test('estática: la semilla local trae los dos almuerzos a 23.000', () => {
+test('estática: la semilla local trae el Menú Resplandor a 23.000 y el Seco a 20.000', () => {
   const i = POS.indexOf('const CATALOGO = [');
   const semilla = POS.slice(i, POS.indexOf('];', i));
   assert.match(semilla, /id: 'ej1', cat: 'Ejecutivos', nombre: 'Menú Resplandor', precio: 23000,/);
-  assert.match(semilla, /id: 'ej2', cat: 'Ejecutivos', nombre: 'Seco', precio: 23000,/);
+  assert.match(semilla, /id: 'ej2', cat: 'Ejecutivos', nombre: 'Seco', precio: 20000,/);
 });
 
 test('estática: «Arma tu bowl» no tiene una lista fija en el POS: sus pasos salen de la descripción del producto, colgados del id que crea el sobre', () => {

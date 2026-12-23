@@ -155,9 +155,9 @@ test('vm, Ejecutivos: «Sopa y carne» incluye jugo, «Sopa» y «Carne» a $7.0
     ['Sopa', 7000, ''],
     ['Carne', 7000, ''],
     ['Sopa y carne', 14000, 'Incluye jugo'],
-    // Desde 2026-11-10 el seco vale 23.000: va después del sancocho, que vale 20.000.
+    // Desde 2026-12-23 el seco vale 20.000, como el sancocho: a igual precio, por nombre.
     ['Sancocho trifasico', 20000, 'Algunos fines de semana'],
-    ['Seco', 23000, ''],
+    ['Seco', 20000, ''],
   ]);
   assert.equal(e.platos.find((p) => p.nombre === 'Sancocho trifasico').desc, '', '«Sancocho trifasico» como descripción de «Sancocho trifasico» no aporta nada');
   assert.equal(e.platos.find((p) => p.nombre === 'Seco').desc, 'Arroz, proteína, guarnición y ensalada (sin sopa ni frijol)', 'una descripción de verdad se queda');
@@ -483,7 +483,7 @@ for (const [ancho, alto] of [[320, 700], [390, 844], [1280, 800]]) {
         precio: e.querySelector(':scope > span').textContent.trim(),
         texto: e.innerText.replace(/\s+/g, ' ').trim(),
       })));
-      assert.deepEqual(ejec.map((e) => [e.nombre, e.precio]), [['Sopa', '$ 7.000'], ['Carne', '$ 7.000'], ['Sopa y carne', '$ 14.000'], ['Sancocho trifasico', '$ 20.000'], ['Seco', '$ 23.000']]);
+      assert.deepEqual(ejec.map((e) => [e.nombre, e.precio]), [['Sopa', '$ 7.000'], ['Carne', '$ 7.000'], ['Sopa y carne', '$ 14.000'], ['Sancocho trifasico', '$ 20.000'], ['Seco', '$ 20.000']]);
       assert.deepEqual(ejec.filter((e) => e.etiquetaVisible).map((e) => [e.nombre, e.etiqueta]), [['Sopa y carne', 'Incluye jugo'], ['Sancocho trifasico', 'Algunos fines de semana']]);
       assert.equal((ejec.find((e) => e.nombre === 'Sancocho trifasico').texto.match(/Sancocho trifasico/g) || []).length, 1, 'el nombre no se repite como descripción');
 

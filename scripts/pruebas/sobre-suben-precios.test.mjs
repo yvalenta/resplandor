@@ -1,4 +1,4 @@
-// El sobre docs/sobres/2026-12-22-suben-precios.sql: Entradas y Platos Fuertes suben 5.000 (el Salmón no) y los bowls quedan a 17.000.
+// El sobre docs/sobres/2026-12-22-suben-precios.sql: Entradas y Platos Fuertes suben 5.000 (el Salmón no), los bowls quedan a 17.000 y el Seco a 20.000.
 //   · estática: la carta de respaldo y la semilla del POS dicen los mismos precios que el sobre;
 //   · contra un Postgres 17 desechable con todas las migraciones (se salta sin Docker): se niega con una cuenta abierta o con una carta
 //     distinta a la que se miró, sube lo que debe, repetirlo deja lo mismo y la reversa de la cabecera vuelve a los precios de antes.
@@ -15,10 +15,10 @@ const SOBRE = leer('docs/sobres/2026-12-22-suben-precios.sql');
 const FILAS = [...SOBRE.matchAll(/^  \('(\w+)', '([^']+)', '([^']+)', (\d+), (\d+)\)/gm)].map(([, id, categoria, nombre, antes, ahora]) => ({ id, categoria, nombre, antes: +antes, ahora: +ahora }));
 const REVERSA = SOBRE.split('\n').filter((l) => /^--\s+update public\.productos/.test(l)).map((l) => l.replace(/^--\s+/, '')).join('\n');
 
-test('estática: 19 platos; suben 5.000 menos el Salmón, y los cuatro bowls a 17.000', () => {
-  assert.equal(FILAS.length, 19);
+test('estática: 20 platos; suben 5.000 menos el Salmón, los cuatro bowls a 17.000 y el Seco a 20.000', () => {
+  assert.equal(FILAS.length, 20);
   for (const f of FILAS) {
-    const espera = f.categoria === 'Bowls' ? 17000 : f.nombre === 'Salmón gratinado' ? 70000 : f.antes + 5000;
+    const espera = f.categoria === 'Bowls' ? 17000 : f.nombre === 'Seco' ? 20000 : f.nombre === 'Salmón gratinado' ? 70000 : f.antes + 5000;
     assert.equal(f.ahora, espera, f.nombre);
   }
 });
@@ -42,7 +42,7 @@ describe('contra un Postgres 17 desechable', { skip: docker.motivo ? `${docker.m
   const sql = (t) => pg.sql(t, { como: 'migrador' });
   const debe = (t) => { const r = sql(t); assert.ok(r.ok, r.error); return r; };
   const precios = () => Object.fromEntries(pg.filas(`select id, precio from public.productos where categoria in ('Entradas', 'Platos Fuertes', 'Bowls', 'Ejecutivos', 'Promociones')`).map((f) => [f.id, Number(f.precio)]));
-  const deben = (campo) => ({ ...Object.fromEntries(FILAS.map((f) => [f.id, f[campo]])), 'zp-seco': 23000, 'zp-mar': 50000 });
+  const deben = (campo) => ({ ...Object.fromEntries(FILAS.map((f) => [f.id, f[campo]])), 'zp-menu': 23000, 'zp-mar': 50000 });
 
   before(async () => {
     pg = await levantarPostgres();
@@ -52,7 +52,7 @@ describe('contra un Postgres 17 desechable', { skip: docker.motivo ? `${docker.m
     debe(`delete from public.productos;
       insert into public.productos (id, categoria, nombre, precio, activo, en_carta) values
       ${FILAS.map((f) => `(${literal(f.id)}, ${literal(f.categoria)}, ${literal(f.nombre)}, ${f.antes}, true, true)`).join(',\n')},
-      ('zp-seco', 'Ejecutivos', 'Seco', 23000, true, true);
+      ('zp-menu', 'Ejecutivos', 'Menú Resplandor', 23000, true, true);
       insert into public.productos (id, categoria, nombre, precio, activo, dia_semana) values ('zp-mar', 'Promociones', 'Combo hamburguesas', 50000, true, 2);
       insert into public.mesas (id, capacidad, estado, token) values (9302, 4, 'ocupada', lpad(to_hex(9302), 48, 'b'));`);
   });
@@ -80,7 +80,7 @@ describe('contra un Postgres 17 desechable', { skip: docker.motivo ? `${docker.m
     assert.deepEqual(precios(), deben('antes'));
   });
 
-  test('sube los precios sin tocar el Seco ni la promo, la carta pública los muestra, repetirlo deja lo mismo y la reversa vuelve atrás', () => {
+  test('sube los precios sin tocar el Menú Resplandor ni la promo, la carta pública los muestra, repetirlo deja lo mismo y la reversa vuelve atrás', () => {
     debe(SOBRE);
     assert.deepEqual(precios(), deben('ahora'));
     const carta = pg.filas(`select nombre, precio from public.carta_publica where nombre in ('Papas Resplandor', 'Salmón gratinado', 'Bowl criollo') order by nombre`, { como: 'anon' });

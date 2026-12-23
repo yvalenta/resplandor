@@ -24,7 +24,8 @@
  * el «Incluye jugo» de la sopa y carne).
  *
  * Y otra, de Yonatan (2026-12-22): Entradas y Platos Fuertes suben 5.000, menos el Salmón gratinado
- * (sigue a 70.000), y los cuatro bowls quedan a 17.000: docs/sobres/2026-12-22-suben-precios.sql. La
+ * (sigue a 70.000), y los cuatro bowls quedan a 17.000; el Seco baja a
+ * 20.000 (2026-12-23): docs/sobres/2026-12-22-suben-precios.sql. La
  * Picada dice «4-6 personas», como en la carta en vivo.
  *
  * Los ingredientes de «Arma tu bowl» viven en UN lugar: su descripción en `productos` (la base).
@@ -59,7 +60,7 @@
   // Mismas cuatro columnas que la vista `carta_publica`.
   const FILAS = [
     { categoria: 'Ejecutivos', nombre: 'Menú Resplandor', precio: 23000, descripcion: 'Menú del día, con sopa o frijol' },
-    { categoria: 'Ejecutivos', nombre: 'Seco', precio: 23000, descripcion: 'Arroz, proteína, guarnición y ensalada (sin sopa ni frijol)' },
+    { categoria: 'Ejecutivos', nombre: 'Seco', precio: 20000, descripcion: 'Arroz, proteína, guarnición y ensalada (sin sopa ni frijol)' },
     { categoria: 'Ejecutivos', nombre: 'Sopa y carne', precio: 14000, descripcion: '' },
     { categoria: 'Ejecutivos', nombre: 'Sancocho trifásico', precio: 20000, descripcion: '' },
     { categoria: 'Bowls', nombre: 'Bowl criollo', precio: 17000, descripcion: 'Arroz, chicharrón, guacamole, maicitos y plátano maduro en trocitos' },
