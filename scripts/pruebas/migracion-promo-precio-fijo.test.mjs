@@ -397,7 +397,8 @@ describe('contra un Postgres 17 desechable (Supabase simulado, cadena completa d
       insert into public.ordenes (id, mesa_id, estado, items, total, abierta_en) values ('zt-o', 9001, 'abierta', ${literal(JSON.stringify(items))}::jsonb, 0, now());
       ${cerrada ? "update public.ordenes set estado = 'cerrada', cerrada_en = now() where id = 'zt-o';" : ''}`;
     const encender = `update public.productos set promo_regla = ${REGLA} where id = 'zt-p';`;
-    const corre = (guion) => pg.sql(`\\set VERBOSITY verbose\n${guion}\nrollback;`);
+    // Martes fijo, el día del combo: otro día la línea de promo se deshace al guardar la cuenta y el mutante de «otra promo» sobrevivía (CI del 2026-12-23).
+    const corre = (guion) => pg.sql(`set resplandor.dia_promo = 2;\n\\set VERBOSITY verbose\n${guion}\nrollback;`);
     const sea = (nombre, r, seNiega) => {
       if (seNiega && (r.ok || !/RS008/.test(r.error))) mal.push(nombre);
       if (!seNiega && !r.ok) mal.push(`${nombre} (${String(r.error).slice(0, 80)})`);
