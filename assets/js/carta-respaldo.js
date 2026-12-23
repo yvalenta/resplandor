@@ -23,6 +23,10 @@
  * lleva solo las cuatro columnas: sin la etiqueta «Incluye guarapo» de los bowls (tampoco lleva
  * el «Incluye jugo» de la sopa y carne).
  *
+ * Y otra, de Yonatan (2026-12-22): Entradas y Platos Fuertes suben 5.000, menos el Salmón gratinado
+ * (sigue a 70.000), y los cuatro bowls quedan a 17.000: docs/sobres/2026-12-22-suben-precios.sql. La
+ * Picada dice «4-6 personas», como en la carta en vivo.
+ *
  * Los ingredientes de «Arma tu bowl» viven en UN lugar: su descripción en `productos` (la base).
  * De ahí salen la carta en vivo y los pasos que pregunta el POS. La de acá es una copia más,
  * con la fecha de esta instantánea: si allá cambia un ingrediente, esta copia puede quedar
@@ -58,25 +62,25 @@
     { categoria: 'Ejecutivos', nombre: 'Seco', precio: 23000, descripcion: 'Arroz, proteína, guarnición y ensalada (sin sopa ni frijol)' },
     { categoria: 'Ejecutivos', nombre: 'Sopa y carne', precio: 14000, descripcion: '' },
     { categoria: 'Ejecutivos', nombre: 'Sancocho trifásico', precio: 20000, descripcion: '' },
-    { categoria: 'Bowls', nombre: 'Bowl criollo', precio: 15000, descripcion: 'Arroz, chicharrón, guacamole, maicitos y plátano maduro en trocitos' },
-    { categoria: 'Bowls', nombre: 'Bowl mixto', precio: 15000, descripcion: 'Pasta corta sobre mix de lechugas, pollo y carne desmechados, y moneditas de plátano verde' },
-    { categoria: 'Bowls', nombre: 'Bowl Resplandor', precio: 15000, descripcion: 'Arroz, pollo agridulce, vegetales salteados y papa con mayonesa' },
-    { categoria: 'Bowls', nombre: 'Arma tu bowl', precio: 15000, descripcion: 'Base: arroz, pasta, lechuga o frijol. Proteína: pollo desmechado, carne molida, carne desmechada, atún o huevo cocido. Vegetales: pico de gallo, tomate, zanahoria, pepino o zucchini. Guarnición: plátano maduro, papa cocinada, chips de plátano o yuca frita.' },
-    { categoria: 'Entradas', nombre: 'Arepitas montadas', precio: 12000, descripcion: '3 uds: guacamole/chorizo, hogao/carne o morcilla/limón' },
-    { categoria: 'Entradas', nombre: 'Patacón al estilo mexicano', precio: 15000, descripcion: '3 uds con carne al pastor, guacamole, sour cream y nachos' },
-    { categoria: 'Entradas', nombre: 'Empanadas operadas', precio: 18000, descripcion: '3 uds con proteína a elección, queso mozzarella, plátano y salsa' },
-    { categoria: 'Entradas', nombre: 'Ceviche de chicharrón', precio: 22000, descripcion: 'Ceviche de mango en chicharrón con chips de plátano' },
-    { categoria: 'Entradas', nombre: 'Papas Resplandor', precio: 25000, descripcion: 'Papas a la francesa, chorizo, pollo, maicitos, queso y dip de tocineta' },
-    { categoria: 'Platos Fuertes', nombre: 'Menú infantil', precio: 28000, descripcion: '2 opciones (cerdo o nuggets), papas, arepitas, jugo y helado' },
-    { categoria: 'Platos Fuertes', nombre: 'Hamburguesa Resplandor', precio: 30000, descripcion: 'Pan ajonjolí, 150 g de carne, dip de tocineta, puerro, queso cheddar y vegetales' },
-    { categoria: 'Platos Fuertes', nombre: 'Ensalada con proteína', precio: 30000, descripcion: 'Pollo, julianas de solomo o cañón en salsa de maracuyá' },
-    { categoria: 'Platos Fuertes', nombre: 'Filete de pechuga', precio: 39000, descripcion: 'Dorado en BBQ y finas hierbas, papas a la francesa y ensalada' },
-    { categoria: 'Platos Fuertes', nombre: 'Solomo salteado', precio: 48000, descripcion: 'Lomo de res con vegetales sobre arroz y chips de plátano' },
-    { categoria: 'Platos Fuertes', nombre: 'Bandeja paisa Resplandor', precio: 49000, descripcion: 'Frijoles, arroz, plátano, chorizo, huevo, aguacate, arepa, morcilla, chicharrón, carne molida y hogao' },
-    { categoria: 'Platos Fuertes', nombre: 'Churrasco (250 g)', precio: 54000, descripcion: 'Con papa cocida en salsa de cilantro y ensalada' },
-    { categoria: 'Platos Fuertes', nombre: 'Punta de anca (250 g)', precio: 58000, descripcion: 'Madurada, con papas a la francesa, ensalada y salsa' },
+    { categoria: 'Bowls', nombre: 'Bowl criollo', precio: 17000, descripcion: 'Arroz, chicharrón, guacamole, maicitos y plátano maduro en trocitos' },
+    { categoria: 'Bowls', nombre: 'Bowl mixto', precio: 17000, descripcion: 'Pasta corta sobre mix de lechugas, pollo y carne desmechados, y moneditas de plátano verde' },
+    { categoria: 'Bowls', nombre: 'Bowl Resplandor', precio: 17000, descripcion: 'Arroz, pollo agridulce, vegetales salteados y papa con mayonesa' },
+    { categoria: 'Bowls', nombre: 'Arma tu bowl', precio: 17000, descripcion: 'Base: arroz, pasta, lechuga o frijol. Proteína: pollo desmechado, carne molida, carne desmechada, atún o huevo cocido. Vegetales: pico de gallo, tomate, zanahoria, pepino o zucchini. Guarnición: plátano maduro, papa cocinada, chips de plátano o yuca frita.' },
+    { categoria: 'Entradas', nombre: 'Arepitas montadas', precio: 17000, descripcion: '3 uds: guacamole/chorizo, hogao/carne o morcilla/limón' },
+    { categoria: 'Entradas', nombre: 'Patacón al estilo mexicano', precio: 20000, descripcion: '3 uds con carne al pastor, guacamole, sour cream y nachos' },
+    { categoria: 'Entradas', nombre: 'Empanadas operadas', precio: 23000, descripcion: '3 uds con proteína a elección, queso mozzarella, plátano y salsa' },
+    { categoria: 'Entradas', nombre: 'Ceviche de chicharrón', precio: 27000, descripcion: 'Ceviche de mango en chicharrón con chips de plátano' },
+    { categoria: 'Entradas', nombre: 'Papas Resplandor', precio: 30000, descripcion: 'Papas a la francesa, chorizo, pollo, maicitos, queso y dip de tocineta' },
+    { categoria: 'Platos Fuertes', nombre: 'Menú infantil', precio: 33000, descripcion: '2 opciones (cerdo o nuggets), papas, arepitas, jugo y helado' },
+    { categoria: 'Platos Fuertes', nombre: 'Hamburguesa Resplandor', precio: 35000, descripcion: 'Pan ajonjolí, 150 g de carne, dip de tocineta, puerro, queso cheddar y vegetales' },
+    { categoria: 'Platos Fuertes', nombre: 'Ensalada con proteína', precio: 35000, descripcion: 'Pollo, julianas de solomo o cañón en salsa de maracuyá' },
+    { categoria: 'Platos Fuertes', nombre: 'Filete de pechuga', precio: 44000, descripcion: 'Dorado en BBQ y finas hierbas, papas a la francesa y ensalada' },
+    { categoria: 'Platos Fuertes', nombre: 'Solomo salteado', precio: 53000, descripcion: 'Lomo de res con vegetales sobre arroz y chips de plátano' },
+    { categoria: 'Platos Fuertes', nombre: 'Bandeja paisa Resplandor', precio: 54000, descripcion: 'Frijoles, arroz, plátano, chorizo, huevo, aguacate, arepa, morcilla, chicharrón, carne molida y hogao' },
+    { categoria: 'Platos Fuertes', nombre: 'Churrasco (250 g)', precio: 59000, descripcion: 'Con papa cocida en salsa de cilantro y ensalada' },
+    { categoria: 'Platos Fuertes', nombre: 'Punta de anca (250 g)', precio: 63000, descripcion: 'Madurada, con papas a la francesa, ensalada y salsa' },
     { categoria: 'Platos Fuertes', nombre: 'Salmón gratinado', precio: 70000, descripcion: 'Bañado en 3 quesos, puré de papa criolla y vegetales o ensalada' },
-    { categoria: 'Platos Fuertes', nombre: 'Picada Resplandor', precio: 110000, descripcion: 'Para 8-10 personas: carnes, chorizo, morcilla, costilla, mazorca, arepa, papa, guacamole y salsa' },
+    { categoria: 'Platos Fuertes', nombre: 'Picada Resplandor', precio: 115000, descripcion: 'Para 4-6 personas: carnes, chorizo, morcilla, costilla, mazorca, arepa, papa, guacamole y salsa' },
     { categoria: 'Bebidas', nombre: 'Agua', precio: 4000, descripcion: 'Botella' },
     { categoria: 'Bebidas', nombre: 'Gaseosa', precio: 6000, descripcion: 'Coca-Cola, manzana y otras' },
     { categoria: 'Bebidas', nombre: 'Cerveza', precio: 9000, descripcion: 'Águila, Pilsen o Club Colombia' },

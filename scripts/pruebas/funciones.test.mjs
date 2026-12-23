@@ -691,16 +691,16 @@ test('la instantánea de la carta: los platos del 3 de septiembre de 2026, con l
   assert.deepEqual([...new Set(CARTA.filas.map((f) => f.categoria))], ['Ejecutivos', 'Bowls', 'Entradas', 'Platos Fuertes', 'Bebidas']);
   // Algunos platos y precios de la instantánea original (sacados de carta.html en 2cb1d05).
   const precio = (nombre) => CARTA.filas.find((f) => f.nombre === nombre)?.precio;
-  assert.equal(precio('Bandeja paisa Resplandor'), 49000);
-  assert.equal(precio('Picada Resplandor'), 110000);
+  assert.equal(precio('Bandeja paisa Resplandor'), 54000);
+  assert.equal(precio('Picada Resplandor'), 115000);
   assert.equal(precio('Cóctel Resplandor'), 35000);
   // La corrección de Yonatan (2026-09-29): el seco no trae sopa ni frijol, el menú sí trae sopa o frijol; la sopa y carne vale 14.000.
-  // Y la de 2026-11-10: los almuerzos a 23.000 (el de 19.000 ya no existe) y los cuatro bowls a 15.000.
+  // Y la de 2026-11-10: los almuerzos a 23.000 (el de 19.000 ya no existe) y entran los cuatro bowls, a 17.000 desde el 2026-12-22.
   assert.equal(precio('Menú Resplandor'), 23000);
   assert.equal(precio('Seco'), 23000);
   assert.equal(CARTA.filas.some((f) => f.precio === 19000), false, 'ningún plato a 19.000');
   assert.deepEqual(CARTA.filas.filter((f) => f.categoria === 'Bowls').map((f) => `${f.nombre}|${f.precio}`),
-    ['Bowl criollo|15000', 'Bowl mixto|15000', 'Bowl Resplandor|15000', 'Arma tu bowl|15000']);
+    ['Bowl criollo|17000', 'Bowl mixto|17000', 'Bowl Resplandor|17000', 'Arma tu bowl|17000']);
   assert.equal(precio('Sopa y carne'), 14000);
   assert.equal(precio('Frijoles con proteína'), undefined);
   assert.equal(precio('Sopa con proteína'), undefined);

@@ -114,8 +114,8 @@ test('vm, base ya migrada: Desayunos, Ejecutivos, Bowls, Entradas, Platos fuerte
   assert.deepEqual(ids(h), ['desayunos', 'ejecutivos', 'bowls', 'entradas', 'fuertes', 'bebidas', 'promociones']);
   assert.deepEqual(plano(h.c.tabs).map((t) => t.titulo), ['Del día', 'Desayunos', 'Ejecutivos', 'Bowls', 'Entradas', 'Platos fuertes', 'Bebidas', 'Promociones']);
   assert.deepEqual(plano(h.c.tabs).map((t) => t.icono), ['sparkles', 'coffee', 'utensils-crossed', 'soup', 'salad', 'beef', 'cup-soda', 'badge-percent']);
-  // Los cuatro bowls (2026-11-10), todos a 15.000: a igual precio, por nombre.
-  assert.deepEqual(seccion(h, 'bowls').platos.map((p) => [p.nombre, p.precio]), [['Arma tu bowl', 15000], ['Bowl criollo', 15000], ['Bowl mixto', 15000], ['Bowl Resplandor', 15000]]);
+  // Los cuatro bowls (2026-11-10), todos a 17.000: a igual precio, por nombre.
+  assert.deepEqual(seccion(h, 'bowls').platos.map((p) => [p.nombre, p.precio]), [['Arma tu bowl', 17000], ['Bowl criollo', 17000], ['Bowl mixto', 17000], ['Bowl Resplandor', 17000]]);
   assert.equal(seccion(h, 'promociones').titulo, 'Promociones de la semana');
   assert.equal(h.llamadas.vista, 1, 'la base ya migrada contesta a la primera');
   assert.match(h.llamadas.vistas[0], /select=categoria,nombre,precio,descripcion,etiqueta,dia_semana$/);
@@ -487,9 +487,9 @@ for (const [ancho, alto] of [[320, 700], [390, 844], [1280, 800]]) {
       assert.deepEqual(ejec.filter((e) => e.etiquetaVisible).map((e) => [e.nombre, e.etiqueta]), [['Sopa y carne', 'Incluye jugo'], ['Sancocho trifasico', 'Algunos fines de semana']]);
       assert.equal((ejec.find((e) => e.nombre === 'Sancocho trifasico').texto.match(/Sancocho trifasico/g) || []).length, 1, 'el nombre no se repite como descripción');
 
-      // Bowls (2026-11-10): los cuatro a $ 15.000 y «Arma tu bowl» con su descripción por grupos (un rótulo por renglón).
+      // Bowls (2026-11-10): los cuatro a $ 17.000 y «Arma tu bowl» con su descripción por grupos (un rótulo por renglón).
       const bowls = await filasDe(page, 'bowls');
-      assert.deepEqual(bowls.map((b) => [b.nombre, b.lugarDelPrecio]), [['Arma tu bowl', '$ 15.000'], ['Bowl criollo', '$ 15.000'], ['Bowl mixto', '$ 15.000'], ['Bowl Resplandor', '$ 15.000']]);
+      assert.deepEqual(bowls.map((b) => [b.nombre, b.lugarDelPrecio]), [['Arma tu bowl', '$ 17.000'], ['Bowl criollo', '$ 17.000'], ['Bowl mixto', '$ 17.000'], ['Bowl Resplandor', '$ 17.000']]);
       assert.deepEqual((await page.locator('#bowls .carta-grupos dt').allInnerTexts()).map(limpio), ['Base', 'Proteína', 'Vegetales', 'Guarnición']);
 
       // La pastilla es sutil: neutra (arroz, texto apoyo, borde línea), de 12 px y peso 500; no compite con «De la casa» ni con el precio.

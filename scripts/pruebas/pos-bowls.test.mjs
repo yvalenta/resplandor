@@ -55,10 +55,11 @@ function formaDeArma(pasos, donde) {
 
 test('estática: el sobre crea los cuatro bowls con los ids que usa el POS, a 15.000, en Bowls, en la carta y con «Incluye guarapo», y deja los dos almuerzos a 23.000', () => {
   const sql = sinComentariosSql(SOBRE);
+  // El sobre los creó a 15.000; desde el 2026-12-22 valen 17.000 (sobre-suben-precios.test.mjs).
   for (const id of IDS) {
     const fila = new RegExp(`\\('${id}', 'Bowls', '[^']+', 15000,[\\s\\S]*?'Incluye guarapo', true, true\\)`);
     assert.match(sql, fila, `la fila de ${id}`);
-    assert.match(POS, new RegExp(`id: '${id}', cat: 'Bowls', nombre: '[^']+', precio: 15000`), `la semilla local de ${id}`);
+    assert.match(POS, new RegExp(`id: '${id}', cat: 'Bowls', nombre: '[^']+', precio: 17000`), `la semilla local de ${id}`);
   }
   assert.match(sql, /set precio = 23000\s+where categoria = 'Ejecutivos'\s+and nombre in \('Menú Resplandor', 'Seco'\)/);
   assert.doesNotMatch(sql, /19000|20000/, 'fuera de los comentarios (la reversa), el sobre no escribe el precio viejo ni el de la mañana');
