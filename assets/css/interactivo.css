@@ -103,6 +103,39 @@ header .rotulo { view-transition-name: rotulo; }
 .ficha input:focus-visible + span { outline: 2px solid var(--color-barro); outline-offset: 2px; }
 .bowl-cierre { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin-top: 1.6rem; }
 .bowl-cierre strong { font: 700 2.1rem/1 var(--font-display); }
+.bowl-pasos { display: none; }
+/* Celular y tableta: título, bowl, pestañas, opciones y precio. El bowl toma el alto que dejan la cabecera, las
+   opciones y la barra fija, y los cuatro grupos comparten el mismo lugar: al cambiar de grupo nada se mueve. */
+@media (max-width: 1023.98px) {
+  .bowl-caja { gap: 0; justify-items: center; }
+  .bowl-texto { display: contents; }
+  .bowl-texto > * { width: 100%; max-width: 34rem; }
+  .bowl-texto > h2, .bowl-texto > p { order: -1; }
+  .bowl-plato { width: clamp(9rem, 100svh - 29.5rem, min(100%, 26rem)); margin-block: 1rem; }
+  .bowl-elige { display: grid; }
+  .bowl-pasos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 1px solid var(--color-linea); }
+  .bowl-pasos button { display: flex; flex-direction: column; justify-content: flex-start; min-height: 3.75rem; padding: .35rem .2rem; border-bottom: 3px solid transparent; text-align: center; font-size: .75rem; line-height: 1.2; cursor: pointer; }
+  .bowl-pasos b { font-size: .85rem; font-weight: 600; margin-bottom: .15rem; }
+  .bowl-pasos [aria-expanded="true"] { border-color: var(--color-barro); }
+  .bowl-pasos [aria-expanded="true"] b { color: var(--color-barro); }
+  .bowl-grupo { grid-area: 2 / 1; margin-top: .75rem; visibility: hidden; }
+  .bowl-grupo.abierto { visibility: visible; }
+  .bowl-grupo legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .bowl-grupo .ficha span { padding-inline: .8rem; }
+  .bowl-cierre { display: grid; grid-template-columns: 1fr auto; gap: 0 .5rem; margin-top: .75rem; }
+  .bowl-cierre strong { font-size: min(1.6rem, 6.4vw); white-space: nowrap; }
+  .bowl-cierre span { grid-area: 2 / 1; font-size: .85rem; }
+  .bowl-cierre a { grid-area: 1 / 2 / 3; padding-inline: 1rem; white-space: nowrap; }
+}
+/* Celular acostado: el bowl a un lado y las opciones al otro. */
+@media (max-width: 1023.98px) and (max-height: 32rem) and (orientation: landscape) {
+  .bowl-caja { grid-template-columns: auto minmax(0, 1fr); column-gap: 1.5rem; }
+  .bowl-texto > * { max-width: none; }
+  .bowl-texto > h2, .bowl-texto > p { grid-column: 1 / -1; }
+  .bowl-elige { margin-top: 1rem; }
+  .bowl-pasos button { min-height: 2.9rem; }
+  .bowl-plato { grid-row: 3 / span 2; width: clamp(9rem, 100svh - 10.5rem, 18rem); }
+}
 @media (min-width: 1024px) { .bowl-caja { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3.5rem; align-items: center; } }
 
 /* ── Las sillas del salón ── */

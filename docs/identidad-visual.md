@@ -474,6 +474,7 @@ Solo va sobre `telon`: `letrero` 6,19. Aparece en cuatro lugares:
 - **Recurso:** `plato-sopa-jugo-estudio`, la **única** `<img>` con `fetchpriority="high"` y sin `loading`. Es lo que queda si no hay JavaScript o si la carta en vivo no responde.
 - **Con JavaScript y la carta en vivo:** rayos, horas de 7 a 5 y un sol que se arrastra (o se mueve con las flechas del teclado). La foto, el lema, la luz del fondo y tres platos con su precio cambian con la hora. Los precios salen de `carta_publica`, nunca del HTML.
 - **Hasta 1023 px:** rótulo, hora, lema, reloj, platos y botones, en ese orden. **Desde 1024 px:** dos columnas, texto a la izquierda y reloj a la derecha.
+- **«Arma tu bowl» hasta 1023 px (2026-12-22, pedido de Yonatan):** título, bowl, cuatro pestañas con lo elegido, las opciones de un solo grupo y el precio. El bowl toma el alto que queda libre para que se vea al elegir cualquier opción; tocar un cuarto del bowl abre su grupo. Desde 1024 px, los cuatro grupos a la vista junto al bowl.
 - **Con el mismo archivo:** la semana de `#promociones` en franjas que se abren (si falta un día en la carta, se queda el carrusel de §7.1b), `#arma-tu-bowl` (las opciones salen de la descripción del plato; las imágenes de `assets/img/bowl/` son ilustraciones y la página lo dice), las sillas de `#celebraciones` y la regla del día en la cabecera de `carta.html`.
 - **Texto:**
   ```html

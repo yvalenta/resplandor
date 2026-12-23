@@ -42,3 +42,6 @@ sumar la imagen y su nombre a `CON_FOTO`.
   a los del commit, reloj, bowl y carta vistos al aire, sin errores en consola. Al revisarlo apareció un defecto: entre 1024 y unos 1200 px el sol de
   las 5 se cortaba contra el borde derecho. Arreglado en `interactivo.css` (el reloj solo se sale de su caja desde 1280 px), medido a 375,
   1024, 1130, 1279 y 1280 px; 269 pruebas afectadas en verde.
+- 2026-12-22 (después de publicar): Yonatan vio en el celular que la lista del bowl era larga y que al escoger las últimas opciones no se veía el
+  bowl. La sección medía 1268 px en una pantalla de 812. Hasta 1023 px ahora muestra un grupo a la vez con pestañas. A 360x640, 375x664, 430x740 y
+  844x390 caben juntos bowl, opciones y precio; a 320x568 el precio queda a medias bajo la barra fija.

@@ -175,19 +175,32 @@
     });
     if (grupos.length !== 4) return; // el bowl dibujado tiene cuatro cuartos
     const elegido = {};
-    $('[data-grupos]', sec).innerHTML = grupos.map(([n, op], i) => `<fieldset class="bowl-grupo"><legend>${esc(n)}</legend><div class="fichas">${op.map((o, j) =>
+    // Las pestañas solo se ven en el celular y la tableta: un grupo a la vez, para que el bowl no salga de la pantalla.
+    $('[data-grupos]', sec).innerHTML = `<div class="bowl-pasos">${grupos.map(([n], i) => `<button type="button" aria-expanded="false" aria-controls="bowl-g${i}"><b>${esc(n)}</b> <span></span></button>`).join('')}</div>` + grupos.map(([n, op], i) => `<fieldset class="bowl-grupo" id="bowl-g${i}"><legend>${esc(n)}</legend><div class="fichas">${op.map((o, j) =>
       `<label class="ficha"><input type="radio" name="bowl-${i}" value="${esc(o)}"${j ? '' : ' checked'}><span>${esc(o[0].toUpperCase() + o.slice(1))}</span></label>`).join('')}</div></fieldset>`).join('');
     $('[data-precio]', sec).textContent = valor(f);
     $('[data-nota]', sec).textContent = f.etiqueta || '';
-    const plato = $('.bowl-plato', sec), cuartos = $$('.bowl-cuarto', sec);
+    const plato = $('.bowl-plato', sec), cuartos = $$('.bowl-cuarto', sec), pasos = $$('.bowl-pasos button', sec), cajas = $$('.bowl-grupo', sec);
+    const abre = (k) => cajas.forEach((c, i) => { c.classList.toggle('abierto', i === k); pasos[i].setAttribute('aria-expanded', i === k); });
     const pon = (i, cae) => {
       const v = $(`[name="bowl-${i}"]:checked`, sec).value, a = archivo(v);
       elegido[grupos[i][0]] = v;
+      $('span', pasos[i]).textContent = v[0].toUpperCase() + v.slice(1);
       cuartos[i].innerHTML = CON_FOTO.includes(a) ? `<img src="assets/img/bowl/${a}.webp" alt="" loading="lazy"${cae ? ' class="cae"' : ''}>` : '';
       plato.setAttribute('aria-label', 'Tu bowl: ' + Object.values(elegido).join(', '));
       $('[data-pedir]', sec).href = RESPLANDOR_SOLICITUD.enlaceWhatsApp(`¡Hola, Resplandor! Quiero un bowl así:\n${Object.entries(elegido).map(([k, x]) => `${k}: ${x}`).join('\n')}`);
     };
-    grupos.forEach((_, i) => { pon(i); $$(`[name="bowl-${i}"]`, sec).forEach((n) => n.addEventListener('change', () => pon(i, true))); });
+    grupos.forEach((_, i) => { pon(i); $$(`[name="bowl-${i}"]`, sec).forEach((n) => n.addEventListener('change', () => {
+      pon(i, true);
+      if (pasos[i].offsetParent) plato.scrollIntoView({ block: 'nearest', behavior: quieto.matches ? 'auto' : 'smooth' });
+    })); });
+    pasos.forEach((b, i) => b.addEventListener('click', () => abre(i)));
+    // Tocar un cuarto del bowl abre su grupo; con teclado se llega por las pestañas.
+    plato.addEventListener('click', (e) => {
+      const r = plato.getBoundingClientRect(), der = e.clientX > r.x + r.width / 2, aba = e.clientY > r.y + r.height / 2;
+      abre(aba ? (der ? 2 : 3) : der ? 1 : 0);
+    });
+    abre(0);
     // Al acercarse a la sección se piden los demás ingredientes, para que el cambio sea inmediato.
     new IntersectionObserver((e, o) => { if (e.some((x) => x.isIntersecting)) { o.disconnect(); CON_FOTO.forEach((a) => { new Image().src = `assets/img/bowl/${a}.webp`; }); } }, { rootMargin: '200px' }).observe(sec);
     sec.hidden = false;

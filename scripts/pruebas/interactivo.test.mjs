@@ -40,3 +40,14 @@ test('el bowl avisa que las imágenes son una ilustración, y ningún precio est
   assert.doesNotMatch(seccion, /\d{2}\.\d{3}/);
   assert.doesNotMatch(js, /\d{2}\.000/);
 });
+
+test('en el celular el bowl muestra un grupo a la vez, y en computador los cuatro', () => {
+  const css = leer('assets/css/interactivo.css');
+  const movil = css.match(/@media \(max-width: 1023\.98px\) \{\n([\s\S]*?)\n\}/)[1];
+  assert.match(css, /^\.bowl-pasos \{ display: none; \}/m, 'las pestañas no van en computador');
+  assert.match(movil, /\.bowl-pasos \{ display: grid/);
+  assert.match(movil, /\.bowl-grupo \{[^}]*visibility: hidden/);
+  assert.match(movil, /\.bowl-grupo\.abierto \{ visibility: visible/);
+  assert.match(movil, /\.bowl-plato \{[^}]*100svh/, 'el bowl se ajusta al alto de la pantalla');
+  assert.match(js, /abre\(0\);/, 'sin un grupo abierto al empezar no se vería ninguna opción');
+});
